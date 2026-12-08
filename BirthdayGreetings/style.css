@@ -1,0 +1,261 @@
+:root {
+  --pink: #ff7eb6;
+  --purple: #7a5cff;
+  --cream: #fff8ed;
+  --ink: #302842;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 126, 182, 0.35), transparent 22rem),
+    radial-gradient(circle at 85% 75%, rgba(122, 92, 255, 0.28), transparent 24rem),
+    var(--cream);
+}
+
+.birthday-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 680px) minmax(140px, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  width: min(calc(100vw - 32px), 1260px);
+  margin: clamp(32px, 8vh, 80px) auto;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  padding: 72px 48px 56px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px solid rgba(122, 92, 255, 0.12);
+  border-radius: 32px;
+  box-shadow: 0 24px 70px rgba(91, 74, 144, 0.18);
+  backdrop-filter: blur(10px);
+  animation: arrive 0.8s ease-out both;
+}
+
+.sticker-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  gap: 32px;
+  min-width: 0;
+}
+
+.sticker {
+  display: block;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 5px solid white;
+  border-radius: 28px;
+  box-shadow: 0 14px 32px rgba(48, 40, 66, 0.2);
+  pointer-events: none;
+}
+
+.sticker-bunny {
+  transform: rotate(-8deg);
+}
+
+.sticker-cat {
+  transform: rotate(8deg);
+}
+
+.balloons {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: translateX(-50%);
+}
+
+.balloon-cake {
+  align-self: center;
+}
+
+.balloon {
+  width: 68px;
+  height: 82px;
+  border-radius: 50% 50% 46% 46%;
+  box-shadow: inset -10px -8px 18px rgba(0, 0, 0, 0.08);
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  width: 2px;
+  height: 18px;
+  background: rgba(48, 40, 66, 0.35);
+}
+
+.balloon:nth-child(1) {
+  background: #ffd166;
+  transform: rotate(-8deg);
+}
+
+.balloon:nth-child(2) {
+  background: var(--pink);
+  animation-delay: -1s;
+}
+
+.balloon:nth-child(3) {
+  background: #74d4c6;
+  transform: rotate(8deg);
+  animation-delay: -2s;
+}
+
+h1 {
+  margin: 24px 0 18px;
+  font-size: clamp(44px, 9vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  background: linear-gradient(120deg, var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+p {
+  max-width: 500px;
+  margin: 0 auto;
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.6;
+}
+
+.wish {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #302842;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.wish:hover {
+  background: var(--purple);
+}
+
+.wish:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.birthday-message {
+  margin: 20px auto 0;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: rgba(255, 126, 182, 0.12);
+  font-size: clamp(16px, 2.4vw, 20px);
+  animation: arrive 0.4s ease-out both;
+}
+
+.birthday-message[hidden] {
+  display: none;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  animation: fall linear infinite;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes float {
+  to { translate: 0 -10px; }
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+@media (max-width: 760px) {
+  .birthday-scene {
+    display: block;
+    width: min(88vw, 680px);
+    margin: 140px auto 120px;
+  }
+
+  .card {
+    width: 100%;
+    min-height: 380px;
+    padding: 64px 24px 40px;
+  }
+
+  .balloons {
+    gap: 8px;
+  }
+
+  .balloon {
+    width: clamp(48px, 14vw, 58px);
+    height: clamp(58px, 17vw, 72px);
+  }
+
+  .sticker {
+    position: absolute;
+    z-index: 2;
+    width: clamp(88px, 20vw, 132px);
+    border-width: 4px;
+    border-radius: 20px;
+  }
+
+  .balloon-cake {
+    top: -112px;
+    right: 0;
+  }
+
+  .sticker-cake {
+    top: -112px;
+    left: 0;
+  }
+
+  .sticker-bunny {
+    bottom: -108px;
+    left: 0;
+  }
+
+  .sticker-cat {
+    right: 0;
+    bottom: -108px;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+}

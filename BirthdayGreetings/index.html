@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="confetti" aria-hidden="true"></div>
+
+  <div class="birthday-scene">
+    <div class="sticker-column" aria-label="Birthday decorations">
+      <img
+        class="sticker sticker-cake"
+        src="https://i.pinimg.com/originals/c8/8a/c7/c88ac78ed012b6b98b634297c58c8c8f.gif"
+        alt="A birthday cake with flickering candles"
+      >
+      <img
+        class="sticker sticker-bunny"
+        src="https://gifdb.com/images/high/cute-animated-bunny-dancing-gjgri16czp34ykfq.gif"
+        alt="A cute bunny dancing"
+      >
+    </div>
+
+    <main class="card">
+      <div class="balloons" aria-hidden="true">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        
+      </div>
+
+      <h1>Happy Birthday Sherilyn!</h1>
+      <p>I have a surprise for you.</p>
+      <button
+        class="wish"
+        id="reveal-message"
+        type="button"
+        aria-expanded="false"
+        aria-controls="birthday-message"
+      >Show birthday message</button>
+      <p class="birthday-message" id="birthday-message" hidden>
+        Happy Birthday, Sherilyn! May your day be filled with love, laughter, and all the little things that make you smile. Wishing you a wonderful year ahead!
+      </p>
+    </main>
+
+    <div class="sticker-column">
+
+      <img
+          class="sticker balloon-cake"
+          src="https://gifdb.com/images/high/cute-happy-birthday-dancing-kawaii-panda-sticker-n7o57h7etuqg6swc.gif"
+          alt="A cute birthday panda"
+        >
+      <img
+        class="sticker sticker-cat"
+        src="https://gifdb.com/images/high/cute-happy-peach-cat-n2jp0rqmli35io0f.gif"
+        alt="A cute animated peach cat"
+      >
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
